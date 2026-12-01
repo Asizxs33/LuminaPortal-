@@ -1,8 +1,9 @@
 import { displayFont } from '../../theme';
+import WorkspaceLink from '../../components/WorkspaceLink';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, useWindowDimensions, View, Image, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ArrowRight, ArrowUpRight, FileText, Grid2X2, Monitor, Info, BookOpen, CheckCircle2, Clock3, Coins, HelpCircle, Search, UserRound } from 'lucide-react-native';
 import { useAuth } from '../../context/AuthContext';
@@ -59,9 +60,9 @@ export default function StudentDashboard() {
     }
   }, [user?.id]);
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     loadData().finally(() => setLoading(false));
-  }, [loadData]);
+  }, [loadData]));
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -103,6 +104,7 @@ export default function StudentDashboard() {
           </View>
         </View>
 
+        <WorkspaceLink/>
         <View className="student-kpis" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: mobile ? 8 : 16, marginBottom: 22 }}>
           {[{ value: tests.length, label: 'Қолжетімді тест', icon: FileText, color: COLORS.primary, bg: '#FAEAF0' }, { value: completed, label: 'Аяқталған', icon: CheckCircle2, color: '#087C49', bg: '#E3FAEF' }, { value: remaining, label: 'Кезекте', icon: Clock3, color: '#B2770C', bg: '#FFF6E0' }].map(item => {
             const Icon = item.icon;

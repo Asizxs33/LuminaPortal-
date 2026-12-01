@@ -33,6 +33,7 @@ export default function WebSidebar() {
   const adminNavItems = [
     { label: 'Басты бет', path: '/(admin)/dashboard', icon: LayoutGrid, ChevronRight, House, BookOpen, Info },
     { label: 'Тест жасау', path: '/(admin)/create', icon: Plus },
+    { label: 'Менің топтарым', path: '/(admin)/groups', icon: Users },
     { label: 'Сұрақ генераторы', path: '/(admin)/ai', icon: Sparkles },
     { label: 'Студенттер', path: '/(admin)/students', icon: Users },
     { label: 'Нәтижелер', path: '/(admin)/results', icon: BarChart3 },
@@ -42,6 +43,7 @@ export default function WebSidebar() {
 
   const studentNavItems = [
     { label: 'Басты бет', path: '/(student)/dashboard', icon: LayoutGrid },
+    { label: 'Менің топтарым', path: '/(student)/groups', icon: Users },
     { label: 'Нәтижелер', path: '/(student)/results', icon: BarChart3 },
     { label: 'Профиль', path: '/(student)/profile', icon: User },
   ];

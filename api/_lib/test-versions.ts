@@ -32,6 +32,7 @@ export async function createRetake(pool:any,id:string,actor:any) {
     await c.query('INSERT INTO options(question_id,text,is_correct) SELECT $1,text,is_correct FROM options WHERE question_id=$2',[newQuestion.id,q.id]);
    }
    await snapshot(c,newId,actor,'tests.retake');
+   await c.query('INSERT INTO classroom_tests(classroom_id,test_id) SELECT classroom_id,$1 FROM classroom_tests WHERE test_id=$2 ON CONFLICT DO NOTHING',[newId,test.id]);
    if(test.id===id)selected=copy;
   }
   await c.query('COMMIT');return selected;

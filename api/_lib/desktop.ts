@@ -2,6 +2,7 @@ import jwt from 'jsonwebtoken';
 import {createHash,randomUUID} from 'node:crypto';
 import {isStaff,ownsTest} from './permissions';
 import {gradeChoice} from './grading';
+import {studentHasTest} from './classrooms';
 
 export const digest=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export class DesktopError extends Error {constructor(public status:number,message:string){super(message);}}
@@ -48,6 +49,7 @@ export function gradeDesktop(body:any){
 export async function importDesktop(pool:any,actor:any,body:any){
  if(actor.role!=='student')throw new DesktopError(403,'Нәтижені студент өз аккаунтына жібереді.');
  const graded=gradeDesktop(body);
+ if(!await studentHasTest(pool,actor.id,graded.test.id))throw new DesktopError(403,'Бұл тест сіздің тобыңызға тағайындалмаған.');
  const c=await pool.connect();
  try{
   await c.query('BEGIN');

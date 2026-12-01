@@ -1,4 +1,5 @@
 import { displayFont } from '../../theme';
+import WorkspaceLink from '../../components/WorkspaceLink';
 import {DesktopExport,DesktopDownload} from '../../components/DesktopTransfer';
 import { confirmAction } from '../../lib/confirmAction';
 import { notify } from '../../lib/notify';
@@ -30,6 +31,7 @@ export default function AdminDashboard() {
   const narrow = width < 1180;
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
+  const [library, setLibrary] = useState(false);
   const [actionError, setActionError] = useState('');
   const [tests, setTests] = useState<Test[]>([]);
   const [loading, setLoading] = useState(true);
@@ -114,8 +116,9 @@ export default function AdminDashboard() {
     );
   }
 
-  const published = tests.filter(t => t.is_published);
-  const unpublished = tests.filter(t => !t.is_published);
+  const workspaceTests = tests.filter(t => user?.role==='admin' || (library ? t.can_manage===false : t.can_manage!==false));
+  const published = workspaceTests.filter(t => t.is_published);
+  const unpublished = workspaceTests.filter(t => !t.is_published);
 
   const deleteTest = async (test: Test) => {
     const handleConfirm = async () => {
@@ -153,9 +156,9 @@ export default function AdminDashboard() {
   // -------------------------------------------------------------------------------- //
   //  RENDER
   // -------------------------------------------------------------------------------- //
-  const shown = tests.filter(test => (filter === 'all' || test.is_published === (filter === 'published')) && `${test.title} ${test.subject}`.toLowerCase().includes(search.toLowerCase()));
+  const shown = workspaceTests.filter(test => (filter === 'all' || test.is_published === (filter === 'published')) && `${test.title} ${test.subject}`.toLowerCase().includes(search.toLowerCase()));
   const stats = [
-    {label:'Барлық тест',value:tests.length,icon:FileText,color:'#A00D30',background:'#FAEAF0'},
+    {label:'Барлық тест',value:workspaceTests.length,icon:FileText,color:'#A00D30',background:'#FAEAF0'},
     {label:'Жарияланған',value:published.length,icon:CheckCircle,color:'#00A56C',background:'#E5F9F0'},
     {label:'Жобалар',value:unpublished.length,icon:FileText,color:'#68758B',background:'#EEF1F6'},
   ];
@@ -166,6 +169,8 @@ export default function AdminDashboard() {
         <View style={{position:'absolute',top:0,bottom:0,left:0,right:0,...Platform.select({web:{backgroundImage:'linear-gradient(90deg, #FCFAF7 0%, rgba(252,250,247,.96) 25%, rgba(252,250,247,.1) 84%), linear-gradient(180deg, rgba(252,250,247,0) 10%, #FCFAF7 100%)'} as any,default:{backgroundColor:'rgba(252,250,247,.6)'}})}}/>
       </View>}
       <ScrollView contentContainerStyle={{width:'100%',maxWidth:1460,alignSelf:'center',padding:compact?16:32,paddingTop:compact?22:36,paddingBottom:40}} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
+        <WorkspaceLink staff/>
+        {user?.role==='teacher'&&<View style={{flexDirection:'row',gap:10,marginBottom:20}}>{[{value:false,label:'Менің тесттерім'},{value:true,label:'Ортақ кітапхана'}].map(item=><TouchableOpacity key={item.label} accessibilityRole="tab" accessibilityState={{selected:library===item.value}} onPress={()=>setLibrary(item.value)} style={{paddingHorizontal:16,paddingVertical:12,borderRadius:9,backgroundColor:library===item.value?'#940B27':'#FFF',borderWidth:1,borderColor:'#E6DFD7'}}><Text style={{color:library===item.value?'#FFF':'#737B8B',fontWeight:'600'}}>{item.label}</Text></TouchableOpacity>)}</View>}
         <View style={{flexDirection:compact?'column':'row',alignItems:compact?'flex-start':'center',justifyContent:'space-between',gap:20,marginBottom:24}}>
           <View style={{flexShrink:1}}>
             <Text style={{fontSize:compact?13:15,color:'#707D93',marginBottom:10}}>Мұғалім кабинеті  /  Басты бет</Text>

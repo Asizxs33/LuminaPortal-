@@ -1,7 +1,7 @@
 import { Tabs, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { LayoutGrid, BarChart3, User } from 'lucide-react-native';
+import { LayoutGrid, BarChart3, User, Users } from 'lucide-react-native';
 import { View, Platform } from 'react-native';
 import { BottomTabBar } from '@react-navigation/bottom-tabs';
 
@@ -39,6 +39,7 @@ export default function StudentLayout() {
           tabBarIcon: ({ color, size }) => <BarChart3 size={size} color={color} />,
         }}
       />
+      <Tabs.Screen name="groups" options={{title:'Топтар',tabBarIcon:({color,size})=><Users color={color} size={size}/>}}/>
       <Tabs.Screen
         name="profile"
         options={{

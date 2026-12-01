@@ -1,4 +1,5 @@
 import {sharedAdminTest,testSettings} from '../_lib/test-versions';
+import {assignedTest} from '../_lib/classrooms';
 import {isStaff} from '../_lib/permissions';
 import { history, snapshot } from '../_lib/history';
 import { secure } from '../_lib/secure';
@@ -150,7 +151,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
             let queryStr = `
                 SELECT t.*, COUNT(q.id)::int AS question_count
                 FROM tests t LEFT JOIN questions q ON q.test_id = t.id
-                WHERE t.is_published = true
+                WHERE t.is_published = true AND ${user?.role==='student'?assignedTest:'true'}
                 GROUP BY t.id ORDER BY t.created_at DESC
             `;
 
@@ -162,7 +163,8 @@ async function handler(req: VercelRequest, res: VercelResponse) {
                 `;
             }
             if(user?.role==='teacher'&&all==='true')queryStr=queryStr.replace('GROUP BY t.id',`WHERE (t.created_by=$1 OR ${sharedAdminTest}) GROUP BY t.id`);
-            const { rows } = await pool.query(queryStr,user?.role==='teacher'&&all==='true'?[user.id]:[]);
+            if(user?.role==='teacher'&&all!=='true')queryStr=queryStr.replace('WHERE t.is_published = true AND true',`WHERE t.is_published = true AND (t.created_by=$1 OR ${sharedAdminTest})`);
+            const { rows } = await pool.query(queryStr,user?.role==='student'||user?.role==='teacher'?[user.id]:[]);
             return res.json(rows.map(t=>({...t,can_manage:user?.role==='admin'||t.created_by===user?.id})));
         }
         if (req.method === 'POST') {

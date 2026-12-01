@@ -1,4 +1,5 @@
 import {canReadTest} from './test-versions';
+import {studentHasTest} from './classrooms';
 import type {VercelRequest,VercelResponse} from './http';
 import {Pool} from 'pg';
 import jwt from 'jsonwebtoken';
@@ -29,12 +30,20 @@ export function secure(handler:(req:VercelRequest,res:VercelResponse)=>any, rout
  if(!Number.isInteger(claims.id)||!Number.isInteger(claims.exp)||claims.purpose)return res.status(401).end();
  const user=(await pool.query('SELECT id,name,role,tokens_valid_after FROM users WHERE id=$1 AND deleted_at IS NULL',[claims.id])).rows[0];
  if(!user||user.role!==claims.role||(user.tokens_valid_after&&(!claims.iat||claims.iat*1000<=new Date(user.tokens_valid_after).getTime())))return res.status(401).json({error:'Қайта кіріңіз.'});
+ if (route==='groups/index.ts' && req.method==='POST') {
+  const key=`groups:${user.id}`;
+  const row=(await pool.query("INSERT INTO security_rate_limits(key,hits,expires_at) VALUES($1,1,now()+interval '1 minute') ON CONFLICT(key) DO UPDATE SET hits=CASE WHEN security_rate_limits.expires_at<now() THEN 1 ELSE security_rate_limits.hits+1 END,expires_at=CASE WHEN security_rate_limits.expires_at<now() THEN now()+interval '1 minute' ELSE security_rate_limits.expires_at END RETURNING hits",[key])).rows[0];
+  if(row.hits>20){res.setHeader('Retry-After','60');return res.status(429).json({error:'Бір минут күтіп, қайта көріңіз.'});}
+ }
+ const testId=route==='tests/[id].ts'?req.query.id:
+  (route==='execute.ts'||(route==='mentor/hint.ts'&&!req.body?.result_id)||(route==='results/index.ts'&&req.method==='POST'))?req.body?.test_id:undefined;
+ if(user.role==='student'&&testId!==undefined&&!await studentHasTest(pool,user.id,testId))return res.status(403).json({error:'Бұл тест сіздің тобыңызға тағайындалмаған.'});
  const adminOnly=route.startsWith('students/')||route.startsWith('admin/')||(route==='tests/index.ts'&&req.query.history==='true')||(route==='tests/[id].ts'&&req.method==='DELETE');
  if(adminOnly&&user.role!=='admin')return res.status(403).end();
  const staffOnly=route==='questions/index.ts'||(route.startsWith('tests/')&&req.method==='PATCH')||(route==='tests/index.ts'&&req.method==='POST')||(route==='results/index.ts'&&req.method==='DELETE');
  if(staffOnly&&!isStaff(user.role))return res.status(403).end();
  if(user.role==='teacher'){
-  if(route==='tests/[id].ts'&&['GET','PATCH'].includes(req.method||'')&&!await (req.method==='GET'?canReadTest:ownsTest)(pool,user,req.query.id))return res.status(403).end();
+  if(route==='tests/[id].ts'&&!await (req.method==='PATCH'?ownsTest:canReadTest)(pool,user,req.query.id))return res.status(403).end();
   if(route==='questions/index.ts'){
    const existing=['PATCH','DELETE'].includes(req.method||'')?(await pool.query('SELECT test_id FROM questions WHERE id=$1',[req.query.id])).rows[0]:null;
    if((['PATCH','DELETE'].includes(req.method||'')&&!await ownsTest(pool,user,existing?.test_id))||(req.method!=='DELETE'&&!await ownsTest(pool,user,req.body?.test_id)))return res.status(403).end();

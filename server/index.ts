@@ -1,15 +1,10 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import authRoutes from './routes/auth.js';
-import studentsRoutes from './routes/students.js';
-import testsRoutes from './routes/tests.js';
-import resultsRoutes from './routes/results.js';
-import executeRoutes from './routes/execute.js'; 
-import questionsRoutes from './routes/questions.js'; // <-- Added questions route
-import mentorRoutes from './routes/mentor.js';
+import {mountApi} from './api-router';
 
-dotenv.config();
+dotenv.config({path: '.env.local', quiet: true});
+dotenv.config({quiet: true});
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -22,19 +17,13 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 app.use(cors({ origin: '*', credentials: false }));
-app.use(express.json());
+app.use(express.json({limit: '10mb'}));
 
 // Health check
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 
 // Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/students', studentsRoutes);
-app.use('/api/tests', testsRoutes);
-app.use('/api/results', resultsRoutes);
-app.use('/api/execute', executeRoutes); 
-app.use('/api/questions', questionsRoutes); // <-- Added questions route
-app.use('/api/mentor', mentorRoutes);
+mountApi(app);
 
 app.listen(Number(PORT), '0.0.0.0', () => {
     console.log(`✅ API server running on http://0.0.0.0:${PORT} (accessible from phone at http://172.20.10.2:${PORT})`);

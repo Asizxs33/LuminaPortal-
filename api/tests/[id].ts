@@ -1,4 +1,5 @@
 import {createRetake} from '../_lib/test-versions';
+import {assignedTest} from '../_lib/classrooms';
 import {exportDesktop,DesktopError} from '../_lib/desktop';
 import {isStaff} from '../_lib/permissions';
 import { secure } from '../_lib/secure';
@@ -55,7 +56,8 @@ async function handler(req: VercelRequest, res: VercelResponse) {
 
             if (!testRes.rows[0].is_published && !testRes.rows[0].answers_released && !isStaff(actor.role)) return res.status(403).json({error:'Тест жабық.'});
             const info=testRes.rows[0];
-            const variants=(await pool.query('SELECT id,language,is_published FROM tests WHERE language_group=$1 AND (is_published=true OR $2) ORDER BY language',[info.language_group,isStaff(actor.role)])).rows;
+            const variants=(await pool.query(`SELECT t.id,t.language,t.is_published FROM tests t WHERE t.language_group=$2 AND
+              (t.is_published=true OR $3) AND ($3 OR ${assignedTest}) ORDER BY t.language`,[actor.id,info.language_group,isStaff(actor.role)])).rows;
             info.variants=variants;
             info.can_manage=actor.role==='admin'||(actor.role==='teacher'&&info.created_by===actor.id);
             const bank=Number((await pool.query('SELECT COUNT(*) FROM questions WHERE test_id=$1',[id])).rows[0].count);
