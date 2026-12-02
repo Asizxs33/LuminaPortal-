@@ -1,3 +1,4 @@
+import { palette } from '../theme';
 // Learn more https://docs.expo.dev/router/reference/static-rendering/#root-html
 
 import { ScrollViewStyleReset } from 'expo-router/html';
@@ -26,8 +27,8 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <link rel="manifest" href="/manifest.json" />
 
         {/* ===== Theme color (browser toolbar color on Android Chrome) ===== */}
-        <meta name="theme-color" content="#800F1D" />
-        <meta name="msapplication-TileColor" content="#800F1D" />
+        <meta name="theme-color" content={palette.accent} />
+        <meta name="msapplication-TileColor" content={palette.accent} />
         <meta name="msapplication-TileImage" content="/assets/images/icon.png" />
 
         {/* ===== App metadata ===== */}

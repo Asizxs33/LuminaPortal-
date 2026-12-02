@@ -1,0 +1,100 @@
+.app-canvas:has(.lumina-login) { max-width: none !important; background: #eee2ff; }
+.lumina-login { width: 100%; height: 100dvh; overflow-y: auto; display: grid; grid-template-columns: 52.7% 47.3%; background: #eee2ff; color: #190b24; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.lumina-login *, .lumina-login *::before, .lumina-login *::after { box-sizing: border-box; }
+.lumina-login h1, .lumina-login h2, .lumina-login p { margin: 0; }
+.lumina-login a { color: inherit; text-decoration: none; }
+.lumina-login button, .lumina-login input, .lumina-login select { font: inherit; }
+.auth-visual { position: relative; isolation: isolate; min-height: 100%; background: #190923; color: #fff; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(32px,3.8vw,64px); }
+.auth-visual-art { position: absolute; z-index: -1; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+.auth-brand { align-self: flex-start; }
+.auth-brand .portal-brand { font-size: clamp(26px,2.5vw,44px); gap: 21px; letter-spacing: -1.4px; }
+.auth-brand .portal-mark { transform: scale(1.3); transform-origin: left center; margin-right: 8px; }
+.auth-visual h2 { font-size: clamp(42px,4.7vw,80px); line-height: 1.02; font-weight: 800; letter-spacing: -2.8px; margin-top: 440px; padding-bottom: 20px; }
+.auth-visual h2 span { color: #ca94f2; }
+.auth-form-panel { position: relative; padding: clamp(105px,9vw,150px) clamp(32px,4.2vw,74px) 70px; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 40%,#f6eeff 0%,#eee2ff 85%); }
+.auth-toolbar { position: absolute; top: clamp(24px,2.9vw,48px); right: clamp(32px,3.2vw,55px); z-index: 2; }
+.auth-mobile-brand { display: none; }
+.auth-language { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 11px 0 15px; border: 1px solid #caa6e8; border-radius: 14px; background: rgba(255,255,255,.16); }
+.auth-language select { border: 0; color: #4d226a; font-size: 16px; background: transparent; min-height: 44px; cursor: pointer; padding-right: 3px; }
+.auth-language:focus-within { outline: 3px solid rgba(125,39,197,.25); outline-offset: 3px; }
+.auth-form-inner { width: 100%; max-width: 670px; }
+.auth-form-inner h1 { font-weight: 800; letter-spacing: -2px; font-size: clamp(34px,3.7vw,62px); line-height: 1.1; }
+.auth-subtitle { margin-top: 13px !important; margin-bottom: clamp(30px,3vw,49px) !important; color: #786387; font-size: clamp(18px,1.7vw,28px); line-height: 1.4; letter-spacing: -.6px; }
+.auth-field-group label { display: block; font-size: clamp(16px,1.4vw,23px); font-weight: 550; margin-bottom: 12px; }
+.auth-field { display: flex; align-items: center; gap: 17px; min-height: 62px; border: 1px solid #cfaeef; background: rgba(255,255,255,.52); border-radius: 13px; padding-left: 21px; overflow: hidden; transition: border-color 160ms, box-shadow 160ms; }
+.lumina-login .auth-field:focus-within { border-color: #8e3fca !important; box-shadow: 0 0 0 3px rgba(134,57,194,.12) !important; }
+.lumina-login .auth-field input:focus-visible { outline: none; }
+.auth-field > svg { flex-shrink: 0; }
+.auth-field input { min-width: 0; width: 100%; min-height: 62px; border: 0; outline: none; background: transparent; padding: 14px 17px 14px 0; color: #21102e; font-size: clamp(16px,1.45vw,24px); }
+.auth-field input::placeholder { color: #786387; opacity: 1; }
+.auth-field input[type='password']::placeholder { color: #21102e; letter-spacing: 3px; }
+.auth-field input:-webkit-autofill { -webkit-text-fill-color: #21102e; box-shadow: 0 0 0 1000px #f5edff inset; }
+.auth-password-group { margin-top: 28px; }
+.auth-password-toggle { align-self: stretch; display: flex; align-items: center; justify-content: center; min-width: 58px; border: 0; background: rgba(255,255,255,.25); cursor: pointer; }
+.auth-password-toggle:hover { background: #eadcf8; }
+.lumina-login .auth-forgot { display: block; width: fit-content; margin: 22px 0 0 auto; color: #8013d2; font-size: clamp(15px,1.4vw,23px); line-height: 1.5; text-align: right; }
+.auth-forgot:hover, .auth-register a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.auth-submit { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; min-height: 66px; margin-top: 38px; padding: 14px 20px; border: 1px solid #bbf43c; border-radius: 13px; background: #bdff2d; color: #190b24; font-size: clamp(22px,1.9vw,31px) !important; font-weight: 750 !important; cursor: pointer; transition: background 160ms, transform 160ms; }
+.auth-submit:hover:not(:disabled) { background: #caff5b; transform: translateY(-1px); }
+.auth-submit:disabled { opacity: .65; cursor: wait; }
+.auth-register { display: flex; align-items: center; justify-content: center; gap: 14px; color: #786387; font-size: clamp(15px,1.35vw,22px); margin-top: 40px; line-height: 1.5; white-space: nowrap; }
+.auth-register::before, .auth-register::after { content: ''; flex: 1; height: 1px; background: #d0b2ec; }
+.auth-register a { color: #8013d2; font-weight: 650; }
+.auth-error { display: flex; align-items: flex-start; gap: 10px; background: #fbe8f0; border: 1px solid #edb4cb; border-radius: 10px; color: #8f1949; font-size: 14px; line-height: 1.5; padding: 12px 15px; margin-bottom: 22px; }
+.auth-error > svg { flex-shrink: 0; margin-top: 1px; }
+.lumina-login a:focus-visible, .lumina-login button:focus-visible { outline: 3px solid #9b51ce; outline-offset: 4px; }
+.auth-spinner { display: flex; animation: auth-spin 900ms linear infinite; }
+@keyframes auth-spin { to { transform: rotate(360deg); } }
+@media (min-width: 1450px) and (min-height: 850px) {
+  .auth-field, .auth-field input { min-height: 70px; }
+  .auth-submit { min-height: 77px; margin-top: 43px; }
+  .auth-password-group { margin-top: 31px; }
+  .auth-register { margin-top: 46px; }
+}
+@media (min-width: 1000px) and (max-height: 740px) {
+  .auth-visual { padding: 32px 40px; }
+  .auth-visual h2 { margin-top: 350px; font-size: 48px; }
+  .auth-form-panel { padding-top: 95px; padding-bottom: 35px; }
+  .auth-subtitle { margin-bottom: 26px !important; }
+  .auth-field, .auth-field input { min-height: 54px; }
+  .auth-password-group { margin-top: 20px; }
+  .auth-forgot { margin-top: 15px !important; }
+  .auth-submit { min-height: 56px; margin-top: 26px; }
+  .auth-register { margin-top: 27px; }
+}
+@media (max-width: 999px) {
+  .lumina-login { display: block; }
+  .auth-visual { display: none; }
+  .auth-form-panel { min-height: 100%; padding: 140px 32px 50px; }
+  .auth-toolbar { left: 28px; right: 28px; top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .auth-mobile-brand { display: inline-flex; color: #35124b !important; }
+  .auth-mobile-brand .portal-brand { font-size: 24px; gap: 8px; }
+  .auth-mobile-brand .portal-mark { transform: scale(.8); transform-origin: left center; width: 32px; }
+  .auth-form-inner { max-width: 560px; }
+  .auth-form-inner h1 { font-size: 44px; }
+  .auth-subtitle { font-size: 21px; margin-bottom: 35px !important; }
+  .auth-field-group label { font-size: 16px; }
+  .auth-field input { font-size: 17px; }
+  .auth-submit { font-size: 22px !important; min-height: 60px; margin-top: 30px; }
+  .auth-register { font-size: 16px; margin-top: 32px; }
+}
+@media (max-width: 520px) {
+  .auth-form-panel { padding: 130px 22px 36px; align-items: flex-start; }
+  .auth-toolbar { left: 22px; right: 22px; top: 25px; gap: 12px; }
+  .auth-mobile-brand .portal-brand { font-size: 20px; letter-spacing: -.8px; gap: 3px; }
+  .auth-mobile-brand .portal-mark { transform: scale(.7); width: 29px; }
+  .auth-language { gap: 5px; padding-left: 9px; padding-right: 4px; border-radius: 11px; }
+  .auth-language > svg { width: 17px; height: 17px; }
+  .auth-language select { font-size: 13px; }
+  .auth-form-inner h1 { font-size: 34px; letter-spacing: -1.3px; }
+  .auth-subtitle { font-size: 18px; line-height: 1.5; margin-top: 10px !important; margin-bottom: 30px !important; }
+  .auth-field, .auth-field input { min-height: 56px; }
+  .auth-field { padding-left: 15px; gap: 12px; }
+  .auth-password-toggle { min-width: 46px; }
+  .auth-password-group { margin-top: 24px; }
+  .auth-submit { min-height: 57px; font-size: 21px !important; }
+  .auth-register { flex-wrap: wrap; gap: 8px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumina-login * { animation: none !important; transition: none !important; }
+}

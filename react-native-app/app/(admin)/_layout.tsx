@@ -1,3 +1,4 @@
+import { palette } from '../../theme';
 import { Tabs, useRouter, useSegments, useLocalSearchParams, Redirect, type Href } from 'expo-router';
 import { useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
@@ -11,7 +12,7 @@ export default function AdminLayout() {
 
   const segments=useSegments() as string[];
   const params=useLocalSearchParams<{group?:string}>();
-  if(isLoading)return <View style={{flex:1,alignItems:'center',justifyContent:'center'}}><ActivityIndicator color="#990F2E"/></View>;
+  if(isLoading)return <View style={{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:palette.canvas}}><ActivityIndicator color={palette.accent}/></View>;
   if(!isAuthenticated)return <Redirect href="/login"/>;
   if(!['admin','teacher'].includes(user?.role||''))return <Redirect href={(segments.includes('groups')?{pathname:'/(student)/groups',params:{group:params.group||''}}:'/(student)/dashboard') as Href}/>;
   if(user?.role==='teacher'&&segments.some(segment=>['students','history'].includes(segment)))return <Redirect href="/(admin)/dashboard"/>;
@@ -23,7 +24,7 @@ export default function AdminLayout() {
           <BottomTabBar {...props} />
         </View>
       )}
-      screenOptions={{ headerShown: false, tabBarActiveTintColor: '#800F1D', tabBarInactiveTintColor: '#756D70', tabBarLabelStyle:{fontSize:10,lineHeight:14,flexShrink:0},tabBarIconStyle:{height:24,flexGrow:0,flexShrink:0},tabBarStyle: { backgroundColor: '#FCFAF7', borderTopColor: '#DFD2C3',height:64,paddingTop:7,paddingBottom:7 } }}
+      screenOptions={{ headerShown: false, tabBarActiveTintColor: palette.accent, tabBarInactiveTintColor: palette.muted, tabBarLabelStyle:{fontSize:10,lineHeight:14,flexShrink:0},tabBarIconStyle:{height:24,flexGrow:0,flexShrink:0},tabBarStyle: { backgroundColor: palette.field, borderTopColor: palette.border,height:64,paddingTop:7,paddingBottom:7 } }}
     >
       <Tabs.Screen
         name="dashboard"

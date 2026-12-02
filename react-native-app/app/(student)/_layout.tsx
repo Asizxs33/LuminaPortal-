@@ -1,3 +1,4 @@
+import { palette } from '../../theme';
 import { Tabs, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
@@ -23,7 +24,7 @@ export default function StudentLayout() {
           <BottomTabBar {...props} />
         </View>
       )}
-      screenOptions={{ headerShown: false, tabBarActiveTintColor: '#800F1D', tabBarInactiveTintColor: '#756D70', tabBarLabelStyle:{fontSize:12,lineHeight:16,marginTop:2,flexShrink:0}, tabBarIconStyle:{height:26,flexGrow:0,flexShrink:0}, tabBarStyle: { backgroundColor: '#FCFAF7', borderTopColor: '#DFD2C3',height:68,paddingTop:8,paddingBottom:8 } }}
+      screenOptions={{ headerShown: false, tabBarActiveTintColor: palette.accent, tabBarInactiveTintColor: palette.muted, tabBarLabelStyle:{fontSize:12,lineHeight:16,marginTop:2,flexShrink:0}, tabBarIconStyle:{height:26,flexGrow:0,flexShrink:0}, tabBarStyle: { backgroundColor: palette.field, borderTopColor: palette.border,height:68,paddingTop:8,paddingBottom:8 } }}
     >
       <Tabs.Screen
         name="dashboard"
@@ -44,7 +45,7 @@ export default function StudentLayout() {
         name="profile"
         options={{
           title: 'Профиль',
-          tabBarIcon: ({ color, size, focused }) => <View style={{alignItems:'center'}}>{focused&&<View style={{position:'absolute',top:-9,width:24,height:3,borderRadius:3,backgroundColor:'#800F1D'}}/>}<User size={size} color={color} /></View>,
+          tabBarIcon: ({ color, size, focused }) => <View style={{alignItems:'center'}}>{focused&&<View style={{position:'absolute',top:-9,width:24,height:3,borderRadius:3,backgroundColor:palette.accent}}/>}<User size={size} color={color} /></View>,
         }}
       />
     </Tabs>

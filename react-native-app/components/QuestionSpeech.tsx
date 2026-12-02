@@ -112,11 +112,11 @@ export default function QuestionSpeech({language, text, options, testId, questio
   }
 
   return <View style={{marginBottom: 12, gap: 6}}>
-    <TouchableOpacity accessibilityRole="button" onPress={toggle} style={{alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 9, minHeight: 44, paddingHorizontal: 12, borderRadius: 8, backgroundColor: '#FBEEF1'}}>
-      {playing ? <Square size={17} color="#990F2E"/> : <Volume2 size={19} color="#990F2E"/>}
-      <Text style={{color: '#800F1D', fontWeight: '600'}}>{playing ? 'Оқуды тоқтату' : 'Сұрақты тыңдау'}</Text>
+    <TouchableOpacity accessibilityRole="button" onPress={toggle} style={{alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 9, minHeight: 44, paddingHorizontal: 12, borderRadius: 8, backgroundColor: '#F0D9FF'}}>
+      {playing ? <Square size={17} color="#7600CF"/> : <Volume2 size={19} color="#7600CF"/>}
+      <Text style={{color: '#7600CF', fontWeight: '600'}}>{playing ? 'Оқуды тоқтату' : 'Сұрақты тыңдау'}</Text>
     </TouchableOpacity>
-    {!!message && <Text accessibilityRole="alert" style={{color: '#615455'}}>{message}</Text>}
-    {attribution && <Text style={{fontSize: 12, color: '#615455'}}>Piper · ISSAI KazakhTTS2 (CC BY 4.0)</Text>}
+    {!!message && <Text accessibilityRole="alert" style={{color: '#79628F'}}>{message}</Text>}
+    {attribution && <Text style={{fontSize: 12, color: '#79628F'}}>Piper · ISSAI KazakhTTS2 (CC BY 4.0)</Text>}
   </View>;
 }

@@ -1,0 +1,4 @@
+.portal-brand { display: inline-flex; align-items: center; gap: 13px; font-weight: 750; letter-spacing: -.9px; white-space: nowrap; }
+.portal-mark { display: inline-flex; align-items: flex-end; gap: 5px; width: 40px; height: 32px; flex-shrink: 0; }
+.portal-mark i { display: block; height: 31px; width: 13px; background: linear-gradient(155deg,#e5c9ff,#ad60e6); transform: skewX(-22deg); border-radius: 4px 4px 2px 2px; }
+.portal-mark i:last-child { width: 21px; transform: skewX(-11deg); border-radius: 5px 2px 2px 2px; }

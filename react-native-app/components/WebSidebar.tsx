@@ -6,6 +6,7 @@ import { useRouter, usePathname, useSegments } from 'expo-router';
 import { useAuth } from '../context/AuthContext';
 import { Users, BarChart3, Plus, Sparkles, User, LogOut, History, LayoutGrid, ChevronRight, House, BookOpen, Info } from 'lucide-react-native';
 import BrandMark from './BrandMark';
+import PortalLogo from './PortalLogo';
 
 if (Platform.OS !== 'web') {
   // Export nothing on native
@@ -31,7 +32,7 @@ export default function WebSidebar() {
   };
 
   const adminNavItems = [
-    { label: 'Басты бет', path: '/(admin)/dashboard', icon: LayoutGrid, ChevronRight, House, BookOpen, Info },
+    { label: 'Басты бет', path: '/(admin)/dashboard', icon: LayoutGrid },
     { label: 'Тест жасау', path: '/(admin)/create', icon: Plus },
     { label: 'Менің топтарым', path: '/(admin)/groups', icon: Users },
     { label: 'Сұрақ генераторы', path: '/(admin)/ai', icon: Sparkles },
@@ -67,18 +68,18 @@ export default function WebSidebar() {
   };
 
   return (
-    <View className="w-[264px] bg-white border-r border-[#E7E1DC] flex-col flex-1 z-50">
+    <View className="staff-sidebar w-[264px] bg-white border-r border-[#DFC9F6] flex-col flex-1 z-50">
       
       {/* Brand Header */}
-      <View className="p-5 pb-5 border-b border-[#E7E1DC]">
-        <BrandMark compact />
-        <Text className="text-[12px] text-[#707B90] font-bold mt-3 ml-1">
+      <View className="staff-sidebar-brand p-5 pb-5 border-b border-[#634177]">
+        {Platform.OS==='web' ? <PortalLogo/> : <BrandMark compact />}
+        <Text className="staff-sidebar-role text-[12px] text-[#707B90] font-bold mt-3 ml-1">
           {studentView ? 'Студент кабинеті' : 'Мұғалім кабинеті'}
         </Text>
       </View>
 
       {/* Navigation Links */}
-      <View className="flex-1 p-4 pt-6 gap-2 overflow-hidden">
+      <View className="staff-sidebar-nav flex-1 p-4 pt-6 gap-2 overflow-hidden">
 
         
         {navItems.map(item => {
@@ -88,8 +89,9 @@ export default function WebSidebar() {
           return (
             <TouchableOpacity
               key={item.path}
+              accessibilityRole="button"
               onPress={() => router.push(item.path as any)}
-              className={`flex-row items-center gap-3 px-3.5 py-3 rounded-xl transition-all ${
+              className={`staff-nav-item ${active ? 'is-active' : ''} flex-row items-center gap-3 px-3.5 py-3 rounded-xl transition-all ${
                 active 
                   ? 'bg-[#940B27] border border-transparent'
                   : 'bg-transparent border border-transparent hover:bg-[#FCFAF6]'
@@ -109,13 +111,13 @@ export default function WebSidebar() {
             </TouchableOpacity>
           );
         })}
-        {studentView&&<View style={{borderTopWidth:1,borderTopColor:'#E7E1DC',marginTop:15,paddingTop:15,gap:8}}>{[{label:'Оқу материалдары',Icon:BookOpen,message:'Оқу материалдары бөлімі дайындалуда.'},{label:'LuminaPortal туралы',Icon:Info,message:'LuminaPortal — білімді бағалау және оқу нәтижелерін талдау платформасы.'}].map(({label,Icon,message})=><TouchableOpacity accessibilityRole="button" key={label} onPress={()=>notify.info(message)} style={{flexDirection:'row',alignItems:'center',gap:14,paddingHorizontal:14,paddingVertical:13}}><Icon size={22} color="#7C8497"/><Text style={{flex:1,fontSize:14,lineHeight:21,color:'#7C8497'}}>{label}</Text></TouchableOpacity>)}</View>}
+        {studentView&&<View style={{borderTopWidth:1,borderTopColor:'#634177',marginTop:15,paddingTop:15,gap:8}}>{[{label:'Оқу материалдары',Icon:BookOpen,message:'Оқу материалдары бөлімі дайындалуда.'},{label:'LuminaPortal туралы',Icon:Info,message:'LuminaPortal — білімді бағалау және оқу нәтижелерін талдау платформасы.'}].map(({label,Icon,message})=><TouchableOpacity className="staff-nav-item" accessibilityRole="button" key={label} onPress={()=>notify.info(message)} style={{flexDirection:'row',alignItems:'center',gap:14,paddingHorizontal:14,paddingVertical:13}}><Icon size={22} color="#D9B4F3"/><Text style={{flex:1,fontSize:14,lineHeight:21,color:'#F9EFFF'}}>{label}</Text></TouchableOpacity>)}</View>}
       </View>
 
       {/* User Footer Profile */}
-      <View className="p-4 border-t border-[#E7E1DC] bg-white">
+      <View className="staff-sidebar-footer p-4 border-t border-[#E7E1DC] bg-white">
         <View className="flex-row items-center gap-3 mb-3 p-2">
-          <View className="w-10 h-10 rounded-full bg-[#FBEFF3] items-center justify-center border border-[#E7E1DC]">
+          <View className="staff-avatar w-10 h-10 rounded-full bg-[#FBEFF3] items-center justify-center border border-[#E7E1DC]">
             <Text className="text-[#990F2E] font-bold text-[13px]">{initials}</Text>
           </View>
           <View className="flex-[1] overflow-hidden">
@@ -126,7 +128,7 @@ export default function WebSidebar() {
         
         <TouchableOpacity
           onPress={handleLogout}
-          className="flex-row items-center gap-3 px-2 py-3 border-t border-[#E7E1DC]"
+          className="staff-logout flex-row items-center gap-3 px-2 py-3 border-t border-[#E7E1DC]"
         >
           <LogOut size={16} color="#990F2E" />
           <Text className="text-[#990F2E] font-bold text-[13px]">Жүйеден шығу</Text>

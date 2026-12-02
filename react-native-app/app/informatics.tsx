@@ -7,9 +7,9 @@ export default function RetiredInformaticsTests() {
   const { isLoading, isAuthenticated, user } = useAuth();
 
   if (isLoading) {
-    return <View style={{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:'#FCFAF7',gap:12}}>
-      <ActivityIndicator size="large" color="#990F2E" accessibilityLabel="Авторизация тексерілуде"/>
-      <Text style={{fontSize:14,color:'#7C879D'}}>Жүйеге кіру тексерілуде…</Text>
+    return <View style={{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:'#F1E7FF',gap:12}}>
+      <ActivityIndicator size="large" color="#7600CF" accessibilityLabel="Авторизация тексерілуде"/>
+      <Text style={{fontSize:14,color:'#79628F'}}>Жүйеге кіру тексерілуде…</Text>
     </View>;
   }
 

@@ -1,0 +1,59 @@
+/* Shared workspace primitives. Finished landing, login and teacher dashboard keep their own rules. */
+:root { --lumina-canvas:#f1e7ff; --lumina-surface:#fefcff; --lumina-ink:#1c092c; --lumina-muted:#79628f; --lumina-accent:#7600cf; --lumina-border:#dfc9f6; --lumina-primary:#b8fc24; }
+.workspace-brand { display:flex; flex-direction:column; gap:5px; color:var(--lumina-ink); }
+.workspace-brand .portal-brand { color:inherit; font-size:26px; }
+.workspace-brand.is-compact .portal-brand { font-size:23px; }
+.workspace-brand.is-inverse { color:#fff; }
+.workspace-brand-tagline { color:var(--lumina-muted); font:500 11px Inter,system-ui,sans-serif; padding-left:52px; }
+.workspace-brand.is-inverse .workspace-brand-tagline { color:#dfc9f6; }
+.teacher-dashboard input,.teacher-dashboard textarea { font-family:Inter,system-ui,sans-serif; }
+.teacher-dashboard input::placeholder,.teacher-dashboard textarea::placeholder { color:var(--lumina-muted); opacity:1; }
+.teacher-dashboard [role='button'][aria-disabled='true'] { cursor:default; }
+.teacher-dashboard textarea:focus-visible,.teacher-dashboard input:focus-visible { outline:2px solid #9b4ddd; outline-offset:2px; }
+.teacher-dashboard :is(.students-campus,.results-campus,.student-campus,.student-results-campus) { display:none !important; }
+.teacher-dashboard :is(.students-subtitle,.results-subtitle,.teacher-profile-subtitle,.create-page-subtitle,.test-results-subtitle,.start-subtitle) { font-size:17px !important; line-height:26px !important; }
+.teacher-dashboard [role='progressbar'] { accent-color:var(--lumina-accent); }
+.workspace-modal-panel { font-family:Inter,system-ui,sans-serif; border-color:var(--lumina-border) !important; }
+.workspace-modal-panel * { font-family:Inter,system-ui,sans-serif !important; }
+.workspace-modal-panel div:has(> input:focus-visible) { border-color:var(--lumina-accent) !important; box-shadow:0 0 0 3px #7600cf1a !important; }
+.workspace-modal-panel input:focus-visible { outline:2px solid #9b4ddd; outline-offset:2px; }
+.workspace-question-modal > div { width:100%; max-width:840px; align-self:center; background:#fefcff !important; }
+.workspace-question-modal > div:first-child { border-radius:16px 16px 0 0; border:1px solid #dfc9f6; }
+.workspace-question-modal > div:last-child { border:1px solid #dfc9f6; border-top:0; border-radius:0 0 16px 16px; overflow:hidden; }
+.teacher-dashboard [style*="monospace"] { font-family:ui-monospace,SFMono-Regular,Consolas,monospace !important; }
+@media (min-width:700px) { .workspace-question-modal { padding:24px !important; } }
+.teacher-dashboard .create-form-card { border-radius:16px !important; }
+.teacher-dashboard .student-dashboard-title { font-size:clamp(28px,3.1vw,44px) !important; line-height:1.18 !important; }
+html .lumina-confirm { color:var(--lumina-ink); background:var(--lumina-surface); border:1px solid var(--lumina-border); font-family:Inter,system-ui,sans-serif; }
+html .lumina-confirm::backdrop { background:rgba(25,3,35,.5); backdrop-filter:blur(5px); }
+html .lumina-confirm .lumina-confirm-icon { color:var(--lumina-accent); background:#f0d9ff; }
+html .lumina-confirm h2 { color:var(--lumina-ink); font-family:Inter,system-ui,sans-serif; }
+html .lumina-confirm p { color:var(--lumina-muted); }
+html .lumina-confirm button { background:#fcfaff; border-color:#d2bce8; color:#59376e; font-family:Inter,system-ui,sans-serif; }
+html .lumina-confirm button:hover { background:#f0d9ff; }
+html .lumina-confirm .lumina-confirm-primary { background:var(--lumina-primary); border-color:var(--lumina-primary); color:var(--lumina-ink); font-weight:800; }
+html .lumina-confirm .lumina-confirm-primary:hover { background:#a8ed13; }
+.app-shell:has(.teacher-dashboard) [role='tablist'] { background:#fcfaff !important; border-color:var(--lumina-border) !important; }
+.app-shell:has(.teacher-dashboard) [role='tab'][aria-selected='true'] { color:var(--lumina-accent) !important; }
+@media (min-width:1000px) {
+  .teacher-dashboard:is(.students-page,.admin-results-page,.test-results-page,.history-page,.student-results-page) :is(.students-title,.results-title,.test-results-title,.history-title,.student-results-title) { font-size:40px !important; line-height:48px !important; letter-spacing:-1px !important; }
+}
+@media (max-width:699px) {
+  .teacher-dashboard .create-number-fields { flex-direction:column !important; gap:18px !important; }
+  .teacher-dashboard .history-title { font-size:28px !important; line-height:35px !important; }
+  .teacher-dashboard .teacher-profile-identity { gap:14px !important; padding:20px !important; }
+  .teacher-dashboard .teacher-profile-avatar { width:64px !important; height:64px !important; }
+  .teacher-dashboard .teacher-profile-name { font-size:28px !important; line-height:36px !important; }
+  .teacher-dashboard .teacher-profile-identity :is(div,span) { overflow-wrap:anywhere; }
+  .teacher-dashboard .exam-detail-header { align-items:stretch !important; }
+  .teacher-dashboard .exam-detail-header > div:last-child { align-items:flex-start !important; }
+  .teacher-dashboard .preview-header { padding:12px 16px !important; gap:10px !important; }
+  .teacher-dashboard .preview-header .workspace-brand .portal-brand { font-size:20px; }
+}
+@media (prefers-reduced-motion:reduce) { .teacher-dashboard *, .lumina-confirm { scroll-behavior:auto !important; transition:none !important; } }
+
+.auth-registration .auth-field input::placeholder { letter-spacing:normal; }
+
+.lumina-login.auth-registration .auth-field input[type="password"] { letter-spacing:normal !important; }
+.lumina-login.auth-registration h1 { font-size:clamp(30px,3vw,40px); line-height:1.15; }
+.lumina-login.auth-registration .auth-subtitle { font-size:17px; line-height:26px; margin-bottom:28px; }
